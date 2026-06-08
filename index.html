@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시작하세요! 클로드 — 한국서부발전</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --surface2: #f0f0ee;
+      --border: #e2e2de;
+      --accent: #e85d2f;
+      --accent2: #d4860a;
+      --text: #1a1a18;
+      --text-muted: #666660;
+      --text-dim: #aaaaaa;
+      --part1: #e85d2f;
+      --part2: #1aaca4;
+      --part3: #c49a00;
+      --part4: #7c5cbf;
+      --part5: #d4498a;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .site-header {
+      padding: 56px 24px 40px;
+      max-width: 780px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lecture-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .site-title {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .site-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .slide-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: opacity .2s, transform .2s;
+    }
+    .slide-btn:hover { opacity: .88; transform: translateY(-1px); }
+    .slide-btn svg { flex-shrink: 0; }
+
+    /* Main */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* Part section */
+    .part {
+      margin-top: 52px;
+    }
+
+    .part-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .part-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .part-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .part-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      padding-left: 0;
+      line-height: 1.6;
+    }
+
+    /* When to use */
+    .usage-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .usage-item {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding-left: 2px;
+    }
+
+    .usage-item .check {
+      font-size: 11px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      color: var(--text-dim);
+    }
+
+    /* Links block */
+    .block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .block-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: 10px 16px 6px;
+    }
+
+    .links-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .links-list li {
+      border-bottom: 1px solid var(--border);
+    }
+    .links-list li:last-child { border-bottom: none; }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+      transition: background .15s;
+    }
+    .link-row:hover { background: var(--surface2); }
+
+    .link-type {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      padding: 3px 7px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    .link-text { flex: 1; }
+
+    .link-arrow {
+      color: var(--text-dim);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Homework */
+    .hw-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent2);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+
+    .hw-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 10px;
+    }
+
+    .hw-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hw-list li {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-left: 16px;
+      position: relative;
+    }
+    .hw-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--text-dim);
+    }
+
+    /* Divider */
+    .part-divider {
+      height: 1px;
+      background: var(--border);
+      margin-top: 52px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 12px;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border);
+      font-family: 'Space Mono', monospace;
+    }
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color .15s;
+    }
+    footer a:hover { color: var(--accent); }
+    .footer-dot { margin: 0 8px; }
+
+    /* Part color overrides */
+    .p1 { color: var(--part1); background: rgba(232,93,47,.1); }
+    .p2 { color: var(--part2); background: rgba(26,172,164,.1); }
+    .p3 { color: var(--part3); background: rgba(196,154,0,.1); }
+    .p4 { color: var(--part4); background: rgba(124,92,191,.1); }
+    .p5 { color: var(--part5); background: rgba(212,73,138,.1); }
+
+    .lt-claude { color: #c44d1f; background: rgba(232,93,47,.1); }
+    .lt-gdoc   { color: #1e7e3c; background: rgba(52,168,83,.1); }
+    .lt-drive  { color: #1a5fbf; background: rgba(66,133,244,.1); }
+    .lt-web    { color: #0e8a83; background: rgba(26,172,164,.1); }
+    .lt-canva  { color: #5c3db0; background: rgba(124,92,191,.1); }
+
+    @media (max-width: 600px) {
+      .usage-grid { grid-template-columns: 1fr; }
+      .site-title { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <span class="lecture-label">한국서부발전 · 26.06</span>
+  <h1 class="site-title">시작하세요!<br>클로드</h1>
+  <p class="site-subtitle">수업에서 다룬 링크를 모았습니다. 필요할 때 꺼내 쓰세요.</p>
+  <a class="slide-btn" href="https://www.miricanvas.com/v2/ko/design2/v/bf874d5c-31e0-476e-a034-573eaaf31ba4" target="_blank" rel="noopener">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    강의 슬라이드 보기
+  </a>
+</header>
+
+<main>
+
+  <!-- Part 1 -->
+  <section class="part" id="part1">
+    <div class="part-header">
+      <span class="part-badge p1">Part 1</span>
+      <h2 class="part-title">아티팩트 (Artifacts)</h2>
+    </div>
+    <p class="part-desc">결과물을 바로 눈으로 보고 싶을 때 활용하세요</p>
+
+    <div class="usage-grid">
+      <div class="usage-item"><span class="check" >✔</span> 보고서나 표를 텍스트로 받기 싫을 때</div>
+      <div class="usage-item"><span class="check" >✔</span> 데이터를 시각화하고 싶을 때</div>
+      <div class="usage-item"><span class="check" >✔</span> 클릭 가능한 인터랙티브 결과물이 필요할 때</div>
+      <div class="usage-item"><span class="check" >✔</span> 바로 공유할 수 있는 페이지가 필요할 때</div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">프롬프트 예시</div>
+      <ul class="links-list">
+        <li>
+          <a class="link-row" href="https://claude.ai/share/902802e6-c2b8-4a35-bf1b-8fb24033a177" target="_blank" rel="noopener">
+            <span class="link-type lt-claude">Claude</span>
+            <span class="link-text">1분 만에 회의록 쓰기</span>
+            <span class="link-arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-row" href="https://claude.ai/share/fe57a31e-7306-4608-b522-a170205d7e75" target="_blank" rel="noopener">
+            <span class="link-type lt-claude">Claude</span>
+            <span class="link-text">마케팅 홍보 계획서</span>
+            <span class="link-arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-row" href="https://docs.google.com/document/d/1z73N1frcmxRauZptaFWJKRL047NJwCaU/edit" target="_blank" rel="noopener">
+            <span class="link-type lt-gdoc">Google Docs</span>
+            <span class="link-text">마케팅 홍보 계획서 (결과)</span>
+            <span class="link-arrow">↗</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hw-block">
+      <div class="hw-title">Homework</div>
+      <ul class="hw-list">
+        <li>1~12월 매출 데이터를 넣어줄게. 월별 추이 차트랑 전년 대비 증감률 표를 한 페이지로 만들어줘</li>
+        <li>안전 점검 항목 20개를 체크리스트 앱으로 만들어줘. 완료하면 체크 표시되고 진행률도 보이게</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="part-divider"></div>
+
+  <!-- Part 2 -->
+  <section class="part" id="part2">
+    <div class="part-header">
+      <span class="part-badge p2">Part 2</span>
+      <h2 class="part-title">코워크 (Cowork)</h2>
+    </div>
+    <p class="part-desc">내 컴퓨터 폴더를 클로드에 직접 연결해요</p>
+
+    <div class="usage-grid">
+      <div class="usage-item"><span class="check" >✔</span> 내 컴퓨터에 있는 파일을 직접 수정해야 할 때</div>
+      <div class="usage-item"><span class="check" >✔</span> 여러 파일을 비교하거나 합쳐야 할 때</div>
+      <div class="usage-item"><span class="check" >✔</span> 엑셀, 워드, PDF 등 실제 업무 파일로 작업할 때</div>
+      <div class="usage-item"><span class="check" >✔</span> 문서 파일 통째로 넘기고 싶을 때</div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">프롬프트 예시</div>
+      <ul class="links-list">
+        <li>
+          <a class="link-row" href="http://psolive2025.kr/" target="_blank" rel="noopener">
+            <span class="link-type lt-web">Web</span>
+            <span class="link-text">펜션 홈페이지 만들기</span>
+            <span class="link-arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <div class="link-row" style="cursor:default; opacity:.5;">
+            <span class="link-type" style="color:var(--text-dim);background:var(--surface2);">—</span>
+            <span class="link-text">자료 정리하기</span>
+          </div>
+        </li>
+        <li>
+          <div class="link-row" style="cursor:default; opacity:.5;">
+            <span class="link-type" style="color:var(--text-dim);background:var(--surface2);">—</span>
+            <span class="link-text">비서 만들기</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hw-block">
+      <div class="hw-title">Homework</div>
+      <ul class="hw-list">
+        <li>엑셀 파일 연결 후 "날짜 형식이 제각각인데 yyyy.mm.dd로 전부 통일해줘"</li>
+        <li>보고서 폴더 연결 후 "지난달 보고서 참고해서 이번 달 양식 채워줘"</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="part-divider"></div>
+
+  <!-- Part 3 -->
+  <section class="part" id="part3">
+    <div class="part-header">
+      <span class="part-badge p3">Part 3</span>
+      <h2 class="part-title">스킬 (Skills)</h2>
+    </div>
+    <p class="part-desc">반복적인 업무가 있을 때 활용하세요</p>
+
+    <div class="usage-grid">
+      <div class="usage-item"><span class="check" >✔</span> 매번 같은 설명을 반복하기 귀찮을 때</div>
+      <div class="usage-item"><span class="check" >✔</span> 형식이 정해진 반복 업무가 있을 때</div>
+      <div class="usage-item"><span class="check" >✔</span> 팀 전체가 같은 방식으로 AI를 써야 할 때</div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">프롬프트 예시</div>
+      <ul class="links-list">
+        <li>
+          <a class="link-row" href="https://drive.google.com/file/d/1O-FqJmVtw0BO-e7uhW8loF0SdhjEBKRq/view?usp=drive_link" target="_blank" rel="noopener">
+            <span class="link-type lt-drive">Drive</span>
+            <span class="link-text">경제 브리핑 비서</span>
+            <span class="link-arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-row" href="https://drive.google.com/file/d/1oCsXyEqIZnXzJVhmSBuPHaSwrF_p_UzD/view?usp=drive_link" target="_blank" rel="noopener">
+            <span class="link-type lt-drive">Drive</span>
+            <span class="link-text">문서 검토 전문가</span>
+            <span class="link-arrow">↗</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hw-block">
+      <div class="hw-title">Homework</div>
+      <ul class="hw-list">
+        <li>주간 업무 보고 스킬 만들기: "매주 월요일 팀 보고서를 이 양식으로 작성해줘 [양식 첨부]"</li>
+        <li>문서 검토 스킬: "이 문서를 받으면 맞춤법, 논리 흐름, 누락 항목 순서로 검토해줘"</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="part-divider"></div>
+
+  <!-- Part 4 -->
+  <section class="part" id="part4">
+    <div class="part-header">
+      <span class="part-badge p4">Part 4</span>
+      <h2 class="part-title">Claude MCP</h2>
+    </div>
+    <p class="part-desc">클로드를 외부 서비스와 연결하고 싶을 때 활용하세요</p>
+
+    <div class="usage-grid">
+      <div class="usage-item"><span class="check" >✔</span> 클로드 밖에 있는 데이터를 가져와서 작업할 때</div>
+      <div class="usage-item"><span class="check" >✔</span> 여러 서비스를 클로드 하나로 통합해서 쓸 때</div>
+      <div class="usage-item"><span class="check" >✔</span> 사내 시스템과 AI를 연결하고 싶을 때</div>
+    </div>
+
+    <div class="block">
+      <div class="block-label">프롬프트 예시</div>
+      <ul class="links-list">
+        <li>
+          <a class="link-row" href="https://claude.ai/share/fafe5fb7-96ce-43cb-b52d-8757cfc50f6e" target="_blank" rel="noopener">
+            <span class="link-type lt-claude">Claude</span>
+            <span class="link-text">도서 월별 판매 내역</span>
+            <span class="link-arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-row" href="https://claude.ai/public/artifacts/707f2d95-3bd3-497d-ad4a-f8064a5076e2" target="_blank" rel="noopener">
+            <span class="link-type lt-claude">Claude</span>
+            <span class="link-text">도서 월별 판매 내역 (결과)</span>
+            <span class="link-arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-row" href="https://claude.ai/share/fea25f4e-86d8-40cd-937f-d0ea695b9680" target="_blank" rel="noopener">
+            <span class="link-type lt-claude">Claude</span>
+            <span class="link-text">온라인 자료 수집</span>
+            <span class="link-arrow">↗</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hw-block">
+      <div class="hw-title">Homework</div>
+      <ul class="hw-list">
+        <li>구글 드라이브 연결 후 "지난 3개월 회의록 다 읽고 미결 과제만 뽑아줘"</li>
+        <li>구매/재고 시스템 연결 후 "이번 달 소모품 재고 현황 보고 부족한 항목 발주 요청서 작성해줘"</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="part-divider"></div>
+
+  <!-- Part 5 -->
+  <section class="part" id="part5">
+    <div class="part-header">
+      <span class="part-badge p5">Part 5</span>
+      <h2 class="part-title">Claude Code</h2>
+    </div>
+    <p class="part-desc">코드 몰라도 됩니다. 불편한 걸 말로 설명하면 도구가 생겨요.</p>
+
+    <div class="block">
+      <div class="block-label">만들어진 것들</div>
+      <ul class="links-list">
+        <li>
+          <a class="link-row" href="https://yoongahee.com/how-many-candles/" target="_blank" rel="noopener">
+            <span class="link-type lt-web">Web</span>
+            <span class="link-text">생일 초 몇 개?</span>
+            <span class="link-arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-row" href="https://yoongahee.com/diet-tracker/" target="_blank" rel="noopener">
+            <span class="link-type lt-web">Web</span>
+            <span class="link-text">다이어트 트래커</span>
+            <span class="link-arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-row" href="https://yoongahee.com/jeil-faucet-defect/" target="_blank" rel="noopener">
+            <span class="link-type lt-web">Web</span>
+            <span class="link-text">대시보드 — 수전</span>
+            <span class="link-arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-row" href="https://claude.ai/chat/f9f93b88-aa8d-42a3-9fda-91f7f2915858" target="_blank" rel="noopener">
+            <span class="link-type lt-claude">Claude</span>
+            <span class="link-text">대시보드(수전) 프롬프트</span>
+            <span class="link-arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-row" href="https://yoongahee.com/nutrition/" target="_blank" rel="noopener">
+            <span class="link-type lt-web">Web</span>
+            <span class="link-text">영양 정보표</span>
+            <span class="link-arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-row" href="https://yoongahee.com/taean-quiz" target="_blank" rel="noopener">
+            <span class="link-type lt-web">Web</span>
+            <span class="link-text">어반스케치</span>
+            <span class="link-arrow">↗</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <a href="https://yoongahee.com" target="_blank" rel="noopener">yoongahee.com</a>
+  <span class="footer-dot">·</span>
+  <a href="https://www.instagram.com/yoon.gahee" target="_blank" rel="noopener">@yoon.gahee</a>
+</footer>
+
+</body>
+</html>
